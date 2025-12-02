@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Palanquin:wght@100;200;300;400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #5E63BA;
+    padding: 0px 10px;
+}
+.container{
+    width: 850px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 10px;
+    background-color: white;
+    padding: 60px 40px;
+    gap: 70px;
+}
+.hangman-box img{
+    height: 270px;
+}
+.hangman-box h1{
+    font-size: 1.5rem;
+    margin-top: 20px;
+    text-align: center;
+    text-transform: uppercase;
+}
+.word-display{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    list-style-type: none;
+}
+.word-display .letter{
+    border-bottom: 3px solid black;
+    width: 28px;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    text-transform: uppercase;
+    font-weight: 500px;
+    text-align: center;
+
+}
+.word-display .letter.guessed{
+    border-color: transparent;
+    margin: 0px 0px 35px;
+}
+.game-box h3{
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+.game-box h3 b{
+    font-weight: 600;
+}
+.game-box .incorrect-text b{
+color: #ff0000;
+}
+.game-box .keyboard{
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+}
+:where(.game-model, .keyboard) button{
+        color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #5E63BA;
+    border-radius: 4px ;
+    cursor: pointer;
+    outline: none;
+    padding: 7px;
+    border: none;
+}
+.keyboard button{
+    width: calc(100% / 9 - 5px);
+}
+.keyboard button[disabled]{
+opacity: 0.6;
+pointer-events: none;
+}
+:where(.game-model, .keyboard) button:hover {
+background-color: #8286c9;
+}
+.game-model{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+background: rgba(0,0,0,0.6);
+opacity: 0;
+padding: 0px 10px;
+pointer-events: none;
+display: flex;
+justify-content: center;
+align-items: center;
+transition: opacity 0.4s ease;
+z-index: 999;
+
+}
+.game-model.show{
+    opacity: 3;
+    pointer-events: auto;
+}
+.game-model img{
+height: 130px;
+margin-bottom: 20px;
+}
+.game-model .content{
+background-color: white;
+max-width: 420px;
+width: 100%;
+text-align: center;
+padding: 30px;
+border-radius: 10px;
+}
+.game-model h3{
+font-size: 1.53rem;
+}
+.game-model p {
+    font-size: 1.15rem;
+    margin: 15px 0px 30px ;
+font-weight: 500;
+}
+.game-model p b{
+color: #5E63BA;
+font-weight: 600;
+}
+.game-model button{
+    padding: 12px 23px;
+}
+@media (max-width:782px) {
+.container{
+flex-direction: column;
+padding: 30px 15px;
+align-items: center;
+}y
+.hangman-box img{
+    height: 200px;
+}
+.hangman-box h1{
+display: none;
+}
+}
